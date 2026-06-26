@@ -1,4 +1,4 @@
-# DocuAsk — RAG Document Q&A System
+# DocAsk — RAG Document Q&A System
 
 Upload PDF, Word, or text documents and ask questions about them. Powered by **LlamaIndex**, **FAISS**, and **Groq/Gemini**.
 
