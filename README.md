@@ -1,6 +1,6 @@
 # DocuAsk — RAG Document Q&A System
 
-Upload PDF, Word, or text documents and ask questions about them. Powered by **LlamaIndex**, **ChromaDB**, and **Google Gemini**.
+Upload PDF, Word, or text documents and ask questions about them. Powered by **LlamaIndex**, **FAISS**, and **Groq/Gemini**.
 
 ---
 
@@ -25,8 +25,7 @@ rag-project/
 ├── .gitignore
 ├── .streamlit/
 │   └── config.toml     ← Streamlit theme settings
-└── sample_docs/
-    └── ai_introduction.txt   ← Test document to get started
+
 ```
 
 ---
@@ -65,9 +64,7 @@ pip install -r requirements.txt
 # Copy the example file
 cp .env.example .env
 
-# Open .env and replace the placeholder with your actual key:
-# GEMINI_API_KEY=AIzaSy...your-actual-key-here
-```
+
 
 On Windows: just open `.env` in Notepad and edit it.
 
@@ -101,7 +98,7 @@ Your browser will open at **http://localhost:8501** automatically.
 4. Click "Create Space"
 5. Upload all your project files (app.py, ingest.py, query.py, requirements.txt, .streamlit/)
 6. Go to **Settings → Variables and secrets**
-7. Add a secret: `GEMINI_API_KEY` = your actual key
+7. Add a secret
 8. The app will build automatically — takes ~3 minutes
 9. Your public URL: `https://huggingface.co/spaces/YOUR_USERNAME/docuask`
 
@@ -113,35 +110,8 @@ Your browser will open at **http://localhost:8501** automatically.
 4. Settings:
    - Build command: `pip install -r requirements.txt`
    - Start command: `streamlit run app.py`
-5. Add environment variable: `GEMINI_API_KEY` = your key
+5. Add environment variable
 6. Deploy!
 
 ---
-
-## Key concepts (for your interview)
-
-| Term | What it means |
-|------|---------------|
-| **Embedding** | Converting text to a list of numbers that capture its meaning |
-| **Vector store** | A database that finds similar vectors (ChromaDB) |
-| **Chunking** | Splitting documents into smaller pieces for better retrieval |
-| **Retrieval** | Finding the chunks most similar to the user's question |
-| **Augmented generation** | Giving those chunks to the LLM as context for its answer |
-| **LlamaIndex** | The framework that manages ingestion and retrieval |
-| **Gemini** | Google's LLM that generates the final answer |
-
----
-
-## Common questions you might get in the interview
-
-**Q: Why chunk documents instead of sending the whole thing to the LLM?**
-A: LLMs have a context window limit (they can only process so much text at once). Chunking lets you send only the relevant parts, which is faster and cheaper.
-
-**Q: Why use a vector database instead of a regular database?**
-A: Regular databases search by exact keyword match. Vector databases search by semantic meaning — so "car" would match "automobile" even if the word "car" isn't in the document.
-
-**Q: What embedding model are you using and why?**
-A: `all-MiniLM-L6-v2` from Sentence Transformers — it's fast, lightweight, runs locally (no API cost), and performs very well for document retrieval tasks.
-
-**Q: How does ChromaDB store vectors?**
-A: ChromaDB persists vectors to disk in a local folder (`chroma_db/`). It uses approximate nearest neighbor search (ANN) to find similar vectors quickly even with thousands of chunks.
+g
