@@ -102,16 +102,4 @@ Your browser will open at **http://localhost:8501** automatically.
 8. The app will build automatically — takes ~3 minutes
 9. Your public URL: `https://huggingface.co/spaces/YOUR_USERNAME/docuask`
 
-### Option B — Render.com (Also free)
 
-1. Push your code to GitHub (exclude `.env` and `chroma_db/` via `.gitignore`)
-2. Go to https://render.com and sign up
-3. New → Web Service → connect your GitHub repo
-4. Settings:
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `streamlit run app.py`
-5. Add environment variable
-6. Deploy!
-
----
-g
